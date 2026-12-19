@@ -1,0 +1,9 @@
+### Real-time event broadcast whenever a website is updated or rolled back.
+class: SiteUpdateEvent
+fields:
+  siteKey: String
+  version: int
+  action: String
+  summary: String
+  proposalId: int?
+  updatedAt: DateTime

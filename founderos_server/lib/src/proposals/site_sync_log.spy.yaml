@@ -1,0 +1,29 @@
+### Per-site sync audit record and rollback snapshot.
+class: SiteSyncLog
+table: site_sync_log
+fields:
+  ### Proposal that triggered this sync (null for manual rollback).
+  proposalId: int?
+  ### Target website key.
+  siteKey: String
+  ### Action performed: "update" or "rollback".
+  action: String
+  ### Sync status: "synced" or "failed".
+  status: String
+  ### Site version before this sync.
+  previousVersion: int
+  ### Site version after this sync.
+  appliedVersion: int
+  ### Full JSON snapshot before this change (used for instant rollback).
+  previousContentJson: String
+  ### Full JSON snapshot after this change.
+  newContentJson: String
+  ### Concise summary of applied changes.
+  diffSummary: String
+  ### Optional error message if sync failed.
+  errorMessage: String?
+  ### Timestamp of sync execution.
+  syncedAt: DateTime
+indexes:
+  sync_log_site_version_idx:
+    fields: siteKey, appliedVersion

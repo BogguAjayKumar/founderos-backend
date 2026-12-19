@@ -1,0 +1,8 @@
+### Result of syncing a proposal or rollback to a single website.
+class: SyncResult
+fields:
+  proposalId: int?
+  siteKey: String
+  status: String
+  appliedVersion: int
+  message: String

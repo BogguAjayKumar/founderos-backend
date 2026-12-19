@@ -1,0 +1,33 @@
+### A proposed website change generated from voice, camera OCR, or both — awaiting founder approval.
+class: ChangeProposal
+table: change_proposal
+fields:
+  ### Sensor input source: "voice", "camera", or "combined".
+  sourceType: String
+  ### Combined raw text sent to the AI orchestrator.
+  rawInputText: String
+  ### Spoken transcript captured from the phone microphone.
+  voiceTranscript: String?
+  ### Text extracted from a camera capture via ML Kit OCR.
+  ocrText: String?
+  ### Optional uploaded media asset ID to attach as a promo banner or reference.
+  mediaAssetId: int?
+  ### Human-readable summary of what this proposal changes.
+  summary: String
+  ### Short impact tag (e.g. "Pricing", "Marketing", "Contact", "Promotion").
+  impactTag: String
+  ### Orchestrator source: "gemini" or "fallback-parser".
+  aiProvider: String
+  ### JSON-encoded array of FieldDiff objects.
+  diffJson: String
+  ### JSON-encoded array of affected site keys (e.g. ["finedge", "growthx"]).
+  affectedSitesJson: String
+  ### Lifecycle status: "pending", "applied", "rejected", or "failed".
+  status: String
+  ### Timestamp when the proposal was created.
+  createdAt: DateTime
+  ### Timestamp when approved, applied, or rejected.
+  resolvedAt: DateTime?
+indexes:
+  proposal_status_idx:
+    fields: status

@@ -1,0 +1,8 @@
+### A single before-and-after field modification inside a proposal.
+class: FieldDiff
+fields:
+  siteKey: String
+  path: String
+  label: String
+  oldValue: String
+  newValue: String

@@ -1,0 +1,30 @@
+services:
+  # Development services
+  postgres:
+    image: ghcr.io/serverpod/postgres:16
+    ports:
+      - "8090:5432"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_DB: founderos
+      POSTGRES_PASSWORD: "XUeYEuR88e6pvvaz-jP0Eojzg11Pk9oB"
+    volumes:
+      - founderos_data:/var/lib/postgresql/data
+
+
+  # Test services
+  postgres_test:
+    image: ghcr.io/serverpod/postgres:16
+    ports:
+      - "9090:5432"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_DB: founderos_test
+      POSTGRES_PASSWORD: "HAtJXauTk-95CVffx4lqYcxUZ6tpt1Zh"
+    volumes:
+      - founderos_test_data:/var/lib/postgresql/data
+
+
+volumes:
+  founderos_data:
+  founderos_test_data:

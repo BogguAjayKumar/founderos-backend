@@ -1,0 +1,19 @@
+greeting:
+  - hello:
+media:
+  - uploadBytes:
+  - createUploadTicket:
+  - verifyAndSaveUpload:
+  - getRecentMedia:
+proposal:
+  - proposeChange:
+  - getProposals:
+  - getProposalById:
+  - approveProposal:
+  - rejectProposal:
+site:
+  - getSites:
+  - getSiteByKey:
+  - getSyncHistory:
+  - rollbackSite:
+  - watchSiteUpdates:

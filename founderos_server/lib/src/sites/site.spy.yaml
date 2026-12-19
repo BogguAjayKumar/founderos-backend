@@ -1,0 +1,22 @@
+### Represents a connected business website managed by FounderOS (e.g. FinEdge, GrowthX).
+class: Site
+table: site
+fields:
+  ### Stable identifier such as "finedge" or "growthx".
+  siteKey: String
+  ### Display name of the website.
+  name: String
+  ### Business category (e.g. "finance", "marketing").
+  category: String
+  ### Optional public URL of the deployed website frontend.
+  baseUrl: String?
+  ### Full structured JSON content rendered dynamically by the website.
+  contentJson: String
+  ### Monotonic version incremented on every applied update or rollback.
+  version: int
+  ### Timestamp of the most recent update.
+  updatedAt: DateTime
+indexes:
+  site_key_idx:
+    fields: siteKey
+    unique: true

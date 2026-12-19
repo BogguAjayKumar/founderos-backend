@@ -1,0 +1,22 @@
+### Stores metadata for camera-captured posters, banners, or documents in Serverpod file storage.
+class: MediaAsset
+table: media_asset
+fields:
+  ### Original uploaded file name.
+  fileName: String
+  ### MIME content type (e.g. "image/jpeg", "image/png").
+  contentType: String
+  ### Cloud storage path inside the public bucket.
+  storagePath: String
+  ### Public URL accessible by connected websites and the mobile app.
+  publicUrl: String
+  ### Size of the uploaded asset in bytes.
+  sizeBytes: int
+  ### Optional OCR text extracted on-device via ML Kit.
+  ocrText: String?
+  ### Upload timestamp.
+  createdAt: DateTime
+indexes:
+  media_storage_path_idx:
+    fields: storagePath
+    unique: true

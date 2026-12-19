@@ -1,0 +1,5 @@
+### Direct upload ticket returned for Serverpod public file storage.
+class: UploadTicket
+fields:
+  storagePath: String
+  uploadDescription: String
