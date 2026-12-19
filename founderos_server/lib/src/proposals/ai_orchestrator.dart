@@ -526,11 +526,14 @@ class FallbackParser {
     for (final entry in planOwners.entries) {
       final planId = entry.key;
       final siteKey = entry.value;
-      if (!lower.contains(planId)) continue;
+      // Use word boundaries so "growthx" does not falsely trigger the "growth" plan.
+      if (!RegExp('\\b$planId\\b', caseSensitive: false).hasMatch(lower)) {
+        continue;
+      }
 
       // Prefer "... to ₹1,199" style phrasing when present (ignores old price).
       final toPattern = RegExp(
-        '$planId[\\s\\S]{0,45}?\\bto\\s*(?:rs\\.?|inr|₹)?\\s*([\\d,]+)',
+        '\\b$planId\\b[\\s\\S]{0,45}?\\bto\\s*(?:rs\\.?|inr|₹)?\\s*([\\d,]+)',
         caseSensitive: false,
       );
       final toMatch = toPattern.firstMatch(text);
@@ -544,9 +547,19 @@ class FallbackParser {
         }
       }
 
-      // Fallback: last currency/number near the plan name.
+      // Fallback: currency/number right after the plan name (skip pure phone-number commands).
+      if (RegExp(
+            r'\b(phone|number|call|mobile|tel)\b',
+            caseSensitive: false,
+          ).hasMatch(lower) &&
+          !RegExp(
+            r'\b(price|plan|package|cost|pricing|fee)\b',
+            caseSensitive: false,
+          ).hasMatch(lower)) {
+        continue;
+      }
       final genericPattern = RegExp(
-        '$planId[^\\d]{0,25}(?:rs\\.?|inr|₹)?\\s*([\\d,]+)',
+        '\\b$planId\\b[^\\d]{0,25}(?:rs\\.?|inr|₹)?\\s*([\\d,]+)',
         caseSensitive: false,
       );
       final gMatch = genericPattern.firstMatch(text);

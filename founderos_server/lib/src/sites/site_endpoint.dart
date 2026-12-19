@@ -29,9 +29,9 @@ class SiteEndpoint extends Endpoint {
   Future<List<SiteSyncLog>> getSyncHistory(
     Session session, {
     String? siteKey,
-    int limit = 50,
+    int? limit,
   }) async {
-    final safeLimit = limit.clamp(1, 200);
+    final safeLimit = (limit ?? 50).clamp(1, 200);
     if (siteKey != null && siteKey.trim().isNotEmpty) {
       final key = siteKey.trim().toLowerCase();
       return SiteSyncLog.db.find(

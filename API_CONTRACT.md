@@ -108,13 +108,19 @@ export function subscribeToSite(siteKey, onData) {
 
 ## 3. Flutter Mobile App Integration (`founderos_client`)
 
-Add `founderos_client` as a path (or git) dependency in your Flutter app's `pubspec.yaml`:
+Add `founderos_client` to your Flutter app:
 
 ```yaml
 dependencies:
   founderos_client:
     path: ../founderos/founderos_client
 ```
+
+> **Workspace note:** `founderos_client/pubspec.yaml` includes `resolution: workspace` because it lives inside the `founderos` Dart workspace. If your Flutter app is in a **separate standalone repo**, either:
+> - Place your Flutter project folder inside `founderos/` and list it in `founderos/pubspec.yaml` `workspace:`, **or**
+> - Copy `founderos_client/` into your Flutter repo and remove the `resolution: workspace` line from its `pubspec.yaml`.
+
+> **Media URL host note:** In local dev, `MediaAsset.publicUrl` uses `webServer.publicHost` from `founderos_server/config/development.yaml` (`http://localhost:8082/api/media/<id>`). On a real phone over USB use `adb reverse tcp:8080 tcp:8080` and `adb reverse tcp:8082 tcp:8082`. Over Wi-Fi without USB, set `publicHost` to your laptop's LAN IP (or deploy to Serverpod Cloud).
 
 ### Initialize Client
 

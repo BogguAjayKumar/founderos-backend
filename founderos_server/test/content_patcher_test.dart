@@ -153,5 +153,41 @@ void main() {
       );
       expect(res.diffs.any((d) => d.path == 'announcements.+'), isTrue);
     });
+
+    test(
+      'does not confuse GrowthX phone update with Growth package pricing',
+      () {
+        final res = FallbackParser.parse(
+          sites: _mockSites(),
+          combinedInput: 'Change GrowthX phone number to +91 98765 11111',
+          voiceTranscript: 'Change GrowthX phone number to +91 98765 11111',
+        );
+
+        expect(res.impactTag, 'Contact');
+        expect(res.affectedSites, ['growthx']);
+        expect(res.diffs.length, 1);
+        expect(res.diffs.first.path, 'contact.phone');
+        expect(res.diffs.first.newValue, '+91 98765 11111');
+      },
+    );
+
+    test(
+      'extracts GrowthX Growth package update with commas and rupee sign',
+      () {
+        final res = FallbackParser.parse(
+          sites: _mockSites(),
+          combinedInput: 'Change GrowthX Growth package from ₹9,999 to ₹12,999',
+          voiceTranscript:
+              'Change GrowthX Growth package from ₹9,999 to ₹12,999',
+        );
+
+        expect(res.impactTag, 'Pricing');
+        expect(res.affectedSites, ['growthx']);
+        expect(res.diffs.length, 1);
+        expect(res.diffs.first.path, 'pricingPlans.growth.price');
+        expect(res.diffs.first.oldValue, '9999');
+        expect(res.diffs.first.newValue, '12999');
+      },
+    );
   });
 }

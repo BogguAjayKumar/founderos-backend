@@ -102,12 +102,12 @@ class MediaEndpoint extends Endpoint {
   /// Lists recently uploaded camera media assets.
   Future<List<MediaAsset>> getRecentMedia(
     Session session, {
-    int limit = 20,
+    int? limit,
   }) async {
     return MediaAsset.db.find(
       session,
       orderBy: (t) => t.createdAt.desc(),
-      limit: limit.clamp(1, 100),
+      limit: (limit ?? 20).clamp(1, 100),
     );
   }
 

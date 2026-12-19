@@ -104,13 +104,12 @@ class EndpointMedia extends _isc.EndpointRef {
   );
 
   /// Lists recently uploaded camera media assets.
-  _ida.Future<List<_iwycyp4k.MediaAsset>> getRecentMedia({
-    required int limit,
-  }) => caller.callServerEndpoint<List<_iwycyp4k.MediaAsset>>(
-    'media',
-    'getRecentMedia',
-    {'limit': limit},
-  );
+  _ida.Future<List<_iwycyp4k.MediaAsset>> getRecentMedia({int? limit}) =>
+      caller.callServerEndpoint<List<_iwycyp4k.MediaAsset>>(
+        'media',
+        'getRecentMedia',
+        {'limit': limit},
+      );
 }
 
 /// Serverpod RPC endpoint for AI-powered change proposals, approvals, and rejections.
@@ -142,7 +141,7 @@ class EndpointProposal extends _isc.EndpointRef {
   /// Lists proposals, optionally filtered by [status] ("pending", "applied", "rejected", "failed").
   _ida.Future<List<_il9ljmo1.ChangeProposal>> getProposals({
     String? status,
-    required int limit,
+    int? limit,
   }) => caller.callServerEndpoint<List<_il9ljmo1.ChangeProposal>>(
     'proposal',
     'getProposals',
@@ -210,7 +209,7 @@ class EndpointSite extends _isc.EndpointRef {
   /// Returns sync history and rollback snapshots, newest first.
   _ida.Future<List<_ilnzvjt2.SiteSyncLog>> getSyncHistory({
     String? siteKey,
-    required int limit,
+    int? limit,
   }) => caller.callServerEndpoint<List<_ilnzvjt2.SiteSyncLog>>(
     'site',
     'getSyncHistory',

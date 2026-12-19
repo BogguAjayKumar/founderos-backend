@@ -364,7 +364,7 @@ class _MediaEndpoint {
 
   _ida.Future<List<_idiqt4q8.MediaAsset>> getRecentMedia(
     _ist.TestSessionBuilder sessionBuilder, {
-    required int limit,
+    int? limit,
   }) async {
     return _ist.callAwaitableFunctionAndHandleExceptions(() async {
       var _localUniqueSession =
@@ -446,7 +446,7 @@ class _ProposalEndpoint {
   _ida.Future<List<_iq47p38x.ChangeProposal>> getProposals(
     _ist.TestSessionBuilder sessionBuilder, {
     String? status,
-    required int limit,
+    int? limit,
   }) async {
     return _ist.callAwaitableFunctionAndHandleExceptions(() async {
       var _localUniqueSession =
@@ -650,7 +650,7 @@ class _SiteEndpoint {
   _ida.Future<List<_ikn5h8o3.SiteSyncLog>> getSyncHistory(
     _ist.TestSessionBuilder sessionBuilder, {
     String? siteKey,
-    required int limit,
+    int? limit,
   }) async {
     return _ist.callAwaitableFunctionAndHandleExceptions(() async {
       var _localUniqueSession =

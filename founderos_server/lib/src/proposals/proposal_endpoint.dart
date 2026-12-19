@@ -74,9 +74,9 @@ class ProposalEndpoint extends Endpoint {
   Future<List<ChangeProposal>> getProposals(
     Session session, {
     String? status,
-    int limit = 30,
+    int? limit,
   }) async {
-    final safeLimit = limit.clamp(1, 100);
+    final safeLimit = (limit ?? 30).clamp(1, 100);
     if (status != null && status.trim().isNotEmpty) {
       final normalized = status.trim().toLowerCase();
       return ChangeProposal.db.find(
