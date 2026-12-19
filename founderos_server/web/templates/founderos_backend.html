@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>FounderOS Backend</title>
+    <link rel="stylesheet" href="{{{@/web/css/style.css}}}">
+  </head>
+  <body>
+    <main class="content founder-page">
+      <header class="founder-header">
+        <div class="founder-mark" aria-hidden="true">F</div>
+        <div>
+          <h1>FounderOS</h1>
+          <p class="subtitle">Backend status</p>
+        </div>
+      </header>
+
+      <div class="status-pill">
+        <span class="status-dot" aria-hidden="true"></span>
+        Serverpod is responding
+      </div>
+
+      <hr>
+      <div class="info-box">
+        <p><strong>Run mode:</strong> {{runmode}}</p>
+        <p><strong>Checked:</strong> {{served}}</p>
+      </div>
+
+      <hr>
+      <h2>Backend endpoints</h2>
+      <nav class="endpoint-list" aria-label="FounderOS backend endpoints">
+        <a href="/api/health">
+          <span>Health check</span>
+          <code>/api/health</code>
+        </a>
+        <a href="/api/sites">
+          <span>Connected sites</span>
+          <code>/api/sites</code>
+        </a>
+        <a href="/api/sites/finedge">
+          <span>FinEdge data</span>
+          <code>/api/sites/finedge</code>
+        </a>
+        <a href="/api/sites/growthx">
+          <span>GrowthX data</span>
+          <code>/api/sites/growthx</code>
+        </a>
+      </nav>
+
+      <p class="page-note">
+        The Flutter desktop app opens in its own window. This page shows the backend status and API output.
+      </p>
+    </main>
+  </body>
+</html>

@@ -42,6 +42,131 @@ Response _preflightResponse() {
 }
 
 /// `GET /api/health` — quick health check for teammates and deployment monitoring.
+Headers _clientLogHeaders() {
+  return Headers.fromMap({
+    'access-control-allow-origin': ['*'],
+    'access-control-allow-methods': ['POST, OPTIONS'],
+    'access-control-allow-headers': ['Content-Type'],
+    'cache-control': ['no-store'],
+  });
+}
+
+Response _clientLogResponse(
+  Object payload, {
+  int statusCode = 202,
+}) {
+  return Response(
+    statusCode,
+    body: Body.fromString(jsonEncode(payload), mimeType: MimeType.json),
+    headers: _clientLogHeaders(),
+  );
+}
+
+Future<Uint8List?> _readLimitedBody(Request request, int maxBytes) async {
+  final builder = BytesBuilder(copy: false);
+  var length = 0;
+  var tooLarge = false;
+
+  await for (final chunk in request.read()) {
+    length += chunk.length;
+    if (length > maxBytes) {
+      tooLarge = true;
+      builder.clear();
+      continue;
+    }
+    builder.add(chunk);
+  }
+
+  return tooLarge ? null : builder.takeBytes();
+}
+
+/// Accepts Flutter diagnostics and writes them to Serverpod's session log.
+class FlutterClientLogApiRoute extends Route {
+  FlutterClientLogApiRoute() : super(methods: {Method.post, Method.options});
+
+  static const _maxBodyBytes = 8 * 1024;
+  static const _maxMessageLength = 2000;
+  static const _maxDetailLength = 4000;
+
+  @override
+  FutureOr<Result> handleCall(Session session, Request request) async {
+    if (request.method == Method.options) {
+      return Response(
+        204,
+        body: Body.empty(),
+        headers: _clientLogHeaders(),
+      );
+    }
+
+    final body = await _readLimitedBody(request, _maxBodyBytes);
+    if (body == null) {
+      return _clientLogResponse(
+        {'error': 'Log payload exceeds 8 KB'},
+        statusCode: 413,
+      );
+    }
+
+    late final Object? decoded;
+    try {
+      decoded = jsonDecode(utf8.decode(body));
+    } on FormatException {
+      return _clientLogResponse(
+        {'error': 'Expected a JSON log payload'},
+        statusCode: 400,
+      );
+    }
+
+    if (decoded is! Map<String, dynamic>) {
+      return _clientLogResponse(
+        {'error': 'Expected a JSON object'},
+        statusCode: 400,
+      );
+    }
+
+    final rawMessage = decoded['message'];
+    if (rawMessage is! String || rawMessage.trim().isEmpty) {
+      return _clientLogResponse(
+        {'error': 'A non-empty message is required'},
+        statusCode: 400,
+      );
+    }
+
+    final rawLevel = decoded['level'];
+    final level = rawLevel is String ? rawLevel.toLowerCase() : 'info';
+    final logLevel = switch (level) {
+      'debug' => LogLevel.debug,
+      'warning' => LogLevel.warning,
+      'error' => LogLevel.error,
+      'fatal' => LogLevel.fatal,
+      _ => LogLevel.info,
+    };
+
+    String limitedString(Object? value, int maxLength) {
+      if (value is! String) return '';
+      final trimmed = value.trim();
+      return trimmed.length <= maxLength
+          ? trimmed
+          : trimmed.substring(0, maxLength);
+    }
+
+    final platform = limitedString(decoded['platform'], 64);
+    final error = limitedString(decoded['error'], _maxDetailLength);
+    final stackTrace = limitedString(
+      decoded['stack_trace'],
+      _maxDetailLength,
+    );
+    final message = limitedString(rawMessage, _maxMessageLength);
+    final logText = [
+      '[Flutter${platform.isEmpty ? '' : ' / $platform'}] $message',
+      if (error.isNotEmpty) 'Error: $error',
+      if (stackTrace.isNotEmpty) 'Stack trace:\n$stackTrace',
+    ].join('\n');
+
+    session.log(logText, level: logLevel);
+    return _clientLogResponse({'accepted': true});
+  }
+}
+
 class HealthApiRoute extends Route {
   HealthApiRoute() : super(methods: {Method.get, Method.options});
 

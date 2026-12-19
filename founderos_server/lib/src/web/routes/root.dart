@@ -1,5 +1,4 @@
 import 'package:founderos_server/src/cache_busting.dart';
-import 'package:founderos_server/src/web/widgets/built_with_serverpod_page.dart';
 import 'package:serverpod/serverpod.dart';
 
 class RootRoute extends WidgetRoute {
@@ -7,6 +6,12 @@ class RootRoute extends WidgetRoute {
 
   @override
   Future<TemplateWidget> build(Session session, Request request) async {
-    return BuiltWithServerpodPageWidget();
+    return FounderOsBackendPageWidget();
+  }
+}
+
+class FounderOsBackendPageWidget extends TemplateWidget {
+  FounderOsBackendPageWidget() : super(name: 'founderos_backend') {
+    values = {'served': DateTime.now(), 'runmode': Serverpod.instance.runMode};
   }
 }

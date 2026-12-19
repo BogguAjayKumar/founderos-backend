@@ -19,6 +19,7 @@ void run(List<String> args) async {
 
   // FounderOS REST + SSE + Media API routes for FinEdge & GrowthX websites.
   pod.webServer.addRoute(HealthApiRoute(), '/api/health');
+  pod.webServer.addRoute(FlutterClientLogApiRoute(), '/api/client-logs');
   pod.webServer.addRoute(SitesListApiRoute(), '/api/sites');
   pod.webServer.addRoute(SiteDetailApiRoute(), '/api/sites');
   pod.webServer.addRoute(MediaServeApiRoute(), '/api/media');
